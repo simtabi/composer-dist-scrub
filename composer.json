@@ -1,0 +1,48 @@
+{
+    "name": "simtabi/composer-dist-scrub",
+    "description": "A Composer plugin that strips coding-agent folders (.claude, .codex, .cursor …) from package archives before they are unpacked into vendor/.",
+    "type": "composer-plugin",
+    "keywords": ["composer", "composer-plugin", "vendor", "dist", "claude", "codex", "sandbox"],
+    "license": "MIT",
+    "homepage": "https://opensource.simtabi.com/products/simtabi/composer-dist-scrub",
+    "authors": [
+        { "name": "Imani Manyara", "email": "opensource@simtabi.com", "role": "Maintainer" }
+    ],
+    "support": {
+        "issues": "https://github.com/simtabi/composer-dist-scrub/issues",
+        "source": "https://github.com/simtabi/composer-dist-scrub",
+        "docs": "https://opensource.simtabi.com/documentation/simtabi/composer-dist-scrub/"
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-zip": "*",
+        "composer-plugin-api": "^2.3"
+    },
+    "require-dev": {
+        "composer/composer": "^2.6",
+        "laravel/pint": "^1.18",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": { "Simtabi\\ComposerDistScrub\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Simtabi\\ComposerDistScrub\\Tests\\": "tests/" }
+    },
+    "extra": {
+        "class": "Simtabi\\ComposerDistScrub\\Plugin",
+        "branch-alias": { "dev-main": "0.1.x-dev" }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "lint": ["vendor/bin/pint --test", "vendor/bin/phpstan analyse --no-progress"],
+        "format": "vendor/bin/pint"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}

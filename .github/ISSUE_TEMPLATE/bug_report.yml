@@ -1,0 +1,24 @@
+name: Bug report
+description: The plugin removed too much, too little, or broke an install.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The package being installed, the command, and what you saw (run it with -v for the plugin's lines).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: composer --version, php --version, and this plugin's version.
+    validations:
+      required: true

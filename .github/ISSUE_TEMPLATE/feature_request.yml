@@ -1,0 +1,11 @@
+name: Feature request
+description: Propose a change or addition.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you are trying to do
+      description: The package or folder involved, and why the current behaviour does not serve it.
+    validations:
+      required: true

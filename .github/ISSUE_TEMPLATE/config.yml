@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://opensource.simtabi.com/documentation/simtabi/composer-dist-scrub/
+    about: How the plugin works and how to configure it.
+  - name: Security report
+    url: https://github.com/simtabi/composer-dist-scrub/security/policy
+    about: Report a vulnerability privately, never in a public issue.
