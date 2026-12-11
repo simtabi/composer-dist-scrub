@@ -31,7 +31,7 @@ final class DistScrubberTest extends TestCase
             'pestphp-pest-ff12921/composer.json'         => '{}',
         ]);
 
-        $removed = new DistScrubber()->scrub($zip, Plugin::DEFAULT_PATHS);
+        $removed = (new DistScrubber())->scrub($zip, Plugin::DEFAULT_PATHS);
 
         self::assertSame(['.claude', '.codex'], $removed);
         self::assertSame(['pestphp-pest-ff12921/composer.json', 'pestphp-pest-ff12921/src/Pest.php'], $this->names($zip));
@@ -41,7 +41,7 @@ final class DistScrubberTest extends TestCase
     {
         $zip = $this->zip(['.claude/agents/a.md' => 'x', 'src/A.php' => '<?php', 'README.md' => '#']);
 
-        self::assertSame(['.claude'], new DistScrubber()->scrub($zip, ['.claude']));
+        self::assertSame(['.claude'], (new DistScrubber())->scrub($zip, ['.claude']));
         self::assertSame(['README.md', 'src/A.php'], $this->names($zip));
     }
 
@@ -49,7 +49,7 @@ final class DistScrubberTest extends TestCase
     {
         $zip = $this->zip(['pkg/src/.claude/keep.md' => 'x', 'pkg/tests/fixtures/.codex/keep.json' => '{}', 'pkg/src/A.php' => '<?php']);
 
-        self::assertSame([], new DistScrubber()->scrub($zip, Plugin::DEFAULT_PATHS));
+        self::assertSame([], (new DistScrubber())->scrub($zip, Plugin::DEFAULT_PATHS));
         self::assertCount(3, $this->names($zip));
     }
 
@@ -57,7 +57,7 @@ final class DistScrubberTest extends TestCase
     {
         $zip = $this->zip(['pkg/PROJECT.md' => '#', 'pkg/PROJECT.md.dist' => '#', 'pkg/.claudeignore' => '', 'pkg/src/A.php' => '<?php']);
 
-        self::assertSame(['PROJECT.md'], new DistScrubber()->scrub($zip, ['PROJECT.md', '.claude']));
+        self::assertSame(['PROJECT.md'], (new DistScrubber())->scrub($zip, ['PROJECT.md', '.claude']));
         self::assertSame(['pkg/.claudeignore', 'pkg/PROJECT.md.dist', 'pkg/src/A.php'], $this->names($zip));
     }
 
