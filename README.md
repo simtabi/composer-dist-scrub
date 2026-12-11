@@ -1,7 +1,6 @@
 # simtabi/composer-dist-scrub
 
-No badges yet: the package is not on Packagist and the repository has no CI runs yet. Install it from a local
-path, as below.
+No badges yet: the package is not on Packagist and has no CI history yet. Install it from a clone, as below.
 
 > A Composer plugin that strips coding-agent folders (`.claude/`, `.codex/`, `.cursor/` …) out of package
 > archives before Composer unpacks them into `vendor/`.
@@ -11,10 +10,13 @@ Composer 2.3+ on PHP 8.3+, with `ext-zip`. Installed globally, it applies to eve
 ## Install
 
 ```bash
-composer global config repositories.composer-dist-scrub path ~/Artisan/projects/opensource/simtabi/packages/composer-dist-scrub
+git clone https://github.com/simtabi/composer-dist-scrub.git ~/src/composer-dist-scrub
+composer global config repositories.composer-dist-scrub path ~/src/composer-dist-scrub
 composer global config allow-plugins.simtabi/composer-dist-scrub true
 composer global require simtabi/composer-dist-scrub:@dev
 ```
+
+Any directory works for the clone; the path repository points Composer at it.
 
 ## Quick start guide and usage
 
