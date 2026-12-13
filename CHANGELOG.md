@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Requires PHP 8.5 or later (was 8.3), so the test suite can move to PHPUnit 13, which needs PHP 8.4.1 or later.
+  The CI matrix now tests PHP 8.5 only.
+
 ### Added
 
 - A Composer plugin that removes `.claude`, `.codex`, `.cursor`, `.gemini` and `.windsurf` from the root of
