@@ -5,7 +5,7 @@ No badges yet: the package is not on Packagist and has no CI history yet. Instal
 > A Composer plugin that strips coding-agent folders (`.claude/`, `.codex/`, `.cursor/` …) out of package
 > archives before Composer unpacks them into `vendor/`.
 
-Composer 2.3+ on PHP 8.3+, with `ext-zip`. Installed globally, it applies to every project on the machine.
+Composer 2.3+ on PHP 8.5+, with `ext-zip`. Installed globally, it applies to every project on the machine.
 
 ## Install
 
